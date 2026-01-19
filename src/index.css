@@ -1,0 +1,358 @@
+@import "tailwindcss";
+.cl-avatarBox{
+  width: 3rem;
+  height: 3rem;
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl 
+      mx-auto 
+      px-4       
+      md:px-10    
+      xl:px-0
+      flex
+      justify-between
+      items-center;
+  }
+}
+/* HERO */
+.circle-hero {
+  position: relative;
+  min-height: 90vh;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  padding: 0 8%;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+}
+
+/* CAROUSEL CONTAINER */
+.circle-hero-slider {
+  width: 100%;
+}
+
+.circle-hero-slider .slick-slide {
+  display: flex;
+  align-items: center;
+}
+
+/* ARROWS */
+.hero-arrow {
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 10;
+
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: none;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  color: white !important;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+  left: auto !important;
+  right: auto !important;
+}
+
+.hero-arrow:before {
+  content: none !important;
+}
+
+.hero-arrow:hover {
+  background: white !important;
+  color: #0f172a !important;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.hero-arrow-left {
+  left: 30px !important;
+}
+
+.hero-arrow-right {
+  right: 30px !important;
+}
+
+/* LEFT CONTENT */
+.circle-hero-left .badge {
+  background: #e11d48;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  display: inline-block;
+}
+
+.circle-hero-left .title {
+  margin-top: 20px;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.circle-hero-left .desc {
+  margin-top: 20px;
+  max-width: 480px;
+  opacity: 0.9;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.circle-hero-left .price {
+  margin-top: 20px;
+  font-size: 1.8rem;
+  color: #facc15;
+  font-weight: 700;
+}
+
+.circle-hero-left .cta {
+  margin-top: 30px;
+  padding: 14px 36px;
+  border-radius: 30px;
+  background: white;
+  color: #0f172a;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 1rem;
+}
+
+.circle-hero-left .cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  background: #facc15;
+}
+
+/* RIGHT IMAGE */
+.circle-hero-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-circle {
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(circle, #ffffff, #e5e7eb);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: float 3s ease-in-out infinite;
+}
+
+.image-circle img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* TABLET */
+@media (max-width: 1024px) {
+  .circle-hero {
+    grid-template-columns: 1fr;
+    padding: 50px 4%;
+    min-height: 70vh;
+  }
+
+  .circle-hero-left {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+
+  .circle-hero-left .title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  .hero-arrow {
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+  }
+
+  .hero-arrow-left {
+    left: 20px !important;
+  }
+
+  .hero-arrow-right {
+    right: 20px !important;
+  }
+
+  .image-circle {
+    width: 350px;
+    height: 350px;
+  }
+}
+
+/* MOBILE - IPAD MINI */
+@media (max-width: 768px) {
+  .circle-hero {
+    grid-template-columns: 1fr;
+    padding: 40px 20px;
+    min-height: 60vh;
+  }
+
+  .circle-hero-left {
+    text-align: center;
+  }
+
+  .circle-hero-left .badge {
+    font-size: 0.75rem;
+    padding: 5px 12px;
+  }
+
+  .circle-hero-left .title {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    margin-top: 15px;
+  }
+
+  .circle-hero-left .desc {
+    font-size: 0.9rem;
+    margin-top: 15px;
+    margin-bottom: 15px;
+  }
+
+  .circle-hero-left .price {
+    margin-top: 15px;
+    font-size: 1.5rem;
+  }
+
+  .circle-hero-left .cta {
+    margin-top: 20px;
+    padding: 12px 28px;
+    font-size: 0.95rem;
+  }
+
+  .hero-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .hero-arrow-left {
+    left: 12px !important;
+  }
+
+  .hero-arrow-right {
+    right: 12px !important;
+  }
+
+  .image-circle {
+    width: 280px;
+    height: 280px;
+    margin-top: 30px;
+  }
+
+  .circle-hero-slider .custom-dots {
+    bottom: 15px !important;
+  }
+
+  .circle-hero-slider .custom-dots li button {
+    width: 8px;
+    height: 8px;
+  }
+
+  .circle-hero-slider .custom-dots li.slick-active button {
+    width: 24px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .circle-hero {
+    padding: 30px 15px;
+    min-height: auto;
+    padding-top: 2.5rem;
+  }
+
+  .circle-hero-left .title {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    margin-top: 12px;
+  }
+
+  .circle-hero-left .desc {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .circle-hero-left .price {
+    margin-top: 12px;
+    font-size: 1.3rem;
+  }
+
+  .circle-hero-left .cta {
+    margin-top: 15px;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    width: 100%;
+  }
+
+  .hero-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .hero-arrow-left {
+    left: 8px !important;
+  }
+
+  .hero-arrow-right {
+    right: 8px !important;
+  }
+
+  .image-circle {
+    width: 200px;
+    height: 200px;
+    margin-top: 20px;
+  }
+
+  .circle-hero-slider .custom-dots {
+    bottom: 12px !important;
+  }
+
+  .circle-hero-slider .custom-dots li button {
+    width: 6px;
+    height: 6px;
+    margin: 0 3px;
+  }
+
+  .circle-hero-slider .custom-dots li.slick-active button {
+    width: 20px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-in-out;
+}
